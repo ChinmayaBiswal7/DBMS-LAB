@@ -1,0 +1,186 @@
+SQL> CREATE TABLE PERSON AS SELECT ROLLNO AS Roll, NAME AS Name, AGE FROM STUDENT_;
+
+Table created.
+
+SQL> DESC PERSON;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLL                                               NUMBER(3)
+ NAME                                               VARCHAR2(20)
+ AGE                                                NUMBER(3)
+
+SQL> INSERT INTO Person SELECT ROLL, NAME, AGE FROM STUDENT_ WHERE ROLL=101;
+INSERT INTO Person SELECT ROLL, NAME, AGE FROM STUDENT_ WHERE ROLL=101
+                                                              *
+ERROR at line 1:
+ORA-00904: "ROLL": invalid identifier 
+
+
+SQL> INSERT INTO Person SELECT ROLLNO, NAME, AGE FROM STUDENT_ WHERE ROLL=101;
+INSERT INTO Person SELECT ROLLNO, NAME, AGE FROM STUDENT_ WHERE ROLL=101
+                                                                *
+ERROR at line 1:
+ORA-00904: "ROLL": invalid identifier 
+
+
+SQL> INSERT INTO PERSON (ROLL,NAME,AGE) SELECT ROLLNO,NAME,AGE FROM STUDENT WHERE ROLLNO = 101;
+
+1 row created.
+
+SQL> INSERT INTO PERSON SELECT ROLLNO,NAME,AGE FROM STUDENT_;
+
+10 rows created.
+
+SQL> ROLL NUMBER(3) CONSTRAINT R1 NOT NULL;
+Rollback complete.
+SQL> ALTER TABLE PERSON MODIFY ROLL NUMBER(3) CONSTRAINT R1 NOT NULL;
+
+Table altered.
+
+SQL> ALTER TABLE PERSON DROP CONSTRAINT R1;
+
+Table altered.
+
+SQL> ALTER TABLE PERSON MODIFY ROLL NUMBER(3) CONSTRAINT R2 UNIQUE;
+
+Table altered.
+
+SQL> ALTER TABLE PERSON DROP CONSTRAINT R2;
+
+Table altered.
+
+SQL> CREATE TABLE ITEM(ITEM_NO NUMBER(4),NAME VARCHAR(20));
+
+Table created.
+
+SQL> DESC ITEM;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ITEM_NO                                            NUMBER(4)
+ NAME                                               VARCHAR2(20)
+
+SQL> INSERT INTO ITEM VALUES('','A');
+
+1 row created.
+
+SQL> INSERT INTO ITEM VALUES('111','B');
+
+1 row created.
+
+SQL> SELECT * FROM ITEM;
+
+   ITEM_NO NAME                                                                 
+---------- --------------------                                                 
+           A                                                                    
+       111 B                                                                    
+
+SQL> DROP ITEM;
+DROP ITEM
+     *
+ERROR at line 1:
+ORA-00950: invalid DROP option 
+
+
+SQL> DROP TABLE ITEM;
+
+Table dropped.
+
+SQL> CREATE TABLE ITEM(ITEM_NO NUMBER(4) CONSTRAINT C1 NOT NULL,NAME VARCHAR(20));
+
+Table created.
+
+SQL> DESC ITEM;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ITEM_NO                                   NOT NULL NUMBER(4)
+ NAME                                               VARCHAR2(20)
+
+SQL> INSERT INTO ITEM VALUES('','A');
+INSERT INTO ITEM VALUES('','A')
+                        *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("CHINMAYA"."ITEM"."ITEM_NO") 
+
+
+SQL> INSERT INTO ITEM VALUES('111','B');
+
+1 row created.
+
+SQL> ALTER TABLE ITEM DROP CONSTRAINT C1;
+
+Table altered.
+
+SQL> INSERT INTO ITEM VALUES('','A');
+
+1 row created.
+
+SQL> DROP TABLE ITEM;
+
+Table dropped.
+
+SQL> CREATE TABLE ITEM(ITEM_NO NUMBER(4),NAME VARCHAR(20) CONSTRAINT C2 UNIQUE );
+
+Table created.
+
+SQL> INSERT INTO ITEM VALUES (101,'A');
+
+1 row created.
+
+SQL> INSERT INTO ITEM VALUES (102,'A');
+INSERT INTO ITEM VALUES (102,'A')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (CHINMAYA.C2) violated 
+
+
+SQL> DESC ITEM;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ITEM_NO                                            NUMBER(4)
+ NAME                                               VARCHAR2(20)
+
+SQL> DROP TABLE ITEM;
+
+Table dropped.
+
+SQL> CREATE TABLE ITEM(ITEM_NO NUMBER(4),NAME VARCHAR(20),CONSTRAINT C3 UNIQUE(ITEM_NO,NAME);
+CREATE TABLE ITEM(ITEM_NO NUMBER(4),NAME VARCHAR(20),CONSTRAINT C3 UNIQUE(ITEM_NO,NAME)
+                                                                                      *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE ITEM(ITEM_NO NUMBER(4),NAME VARCHAR(20),CONSTRAINT C3 UNIQUE(ITEM_NO,NAME));
+
+Table created.
+
+SQL> ALTER TABLE ITEM DROP CONSTRAINT C3;
+
+Table altered.
+
+SQL> ALTER TABLE ITEM ADD CONSTRAINT C1 PRIMARY KEY(ITEM_NO);
+
+Table altered.
+
+SQL> DESC ITEM;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ITEM_NO                                   NOT NULL NUMBER(4)
+ NAME                                               VARCHAR2(20)
+
+SQL> SELECT * FROM ITEM;
+
+no rows selected
+
+SQL> INSERT INTO ITEM VALUES (101,'A');
+
+1 row created.
+
+SQL> INSERT INTO ITEM VALUES (101,'B');
+INSERT INTO ITEM VALUES (101,'B')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (CHINMAYA.C1) violated 
+
+
+SQL> SPOOL OFF

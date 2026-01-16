@@ -1,0 +1,210 @@
+SQL> CREATE TABLE LOCATION(ROOMID NUMBER(3),BUILDING_NAME VARCHAR(20),CAPACITY NUMBER(2),ROOM_TYPE VARCHAR(10));
+
+Table created.
+
+SQL> DESC LOCATION
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROOMID                                             NUMBER(3)
+ BUILDING_NAME                                      VARCHAR2(20)
+ CAPACITY                                           NUMBER(2)
+ ROOM_TYPE                                          VARCHAR2(10)
+
+SQL> ALTER TABLE LOCATION
+  2  MODIFY CAPACITY NUMBER(4)
+  3  
+SQL> DESC LOCATION
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROOMID                                             NUMBER(3)
+ BUILDING_NAME                                      VARCHAR2(20)
+ CAPACITY                                           NUMBER(2)
+ ROOM_TYPE                                          VARCHAR2(10)
+
+SQL> ALTER TABLE LOCATION
+  2  MODIFY CAPACITY NUMBER(4);
+
+Table altered.
+
+SQL> DESC LOCATION
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROOMID                                             NUMBER(3)
+ BUILDING_NAME                                      VARCHAR2(20)
+ CAPACITY                                           NUMBER(4)
+ ROOM_TYPE                                          VARCHAR2(10)
+
+SQL> INSERT INTO LOCATION (100,'KP-25',1000,'AC');
+INSERT INTO LOCATION (100,'KP-25',1000,'AC')
+                      *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> INSERT INTO LOCATION
+  2  VALUES (100, 'KP-25', 1000, 'AC');
+
+1 row created.
+
+SQL> INSERT INTO LOCATION
+  2  INSERT INTO LOCATION (101,'KP-25',1000,'AC');
+INSERT INTO LOCATION (101,'KP-25',1000,'AC')
+*
+ERROR at line 2:
+ORA-00926: missing VALUES keyword 
+
+
+SQL> INSERT INTO LOCATION
+  2  VALUES (102, 'KP-25-A', 2000, 'AC');
+
+1 row created.
+
+SQL> VALUES (103, 'KP-25-B', 3000, 'NON-AC');
+SP2-0734: unknown command beginning "VALUES (10..." - rest of line ignored.
+SQL> INSERT INTO LOCATION
+  2  VALUES (103, 'KP-2-B', 3000, 'AC');
+
+1 row created.
+
+SQL> SELECT * FROM LOCATION
+  2  
+SQL> SELECT * FROM LOCATION;
+
+    ROOMID BUILDING_NAME          CAPACITY ROOM_TYPE                            
+---------- -------------------- ---------- ----------                           
+       100 KP-25                      1000 AC                                   
+       102 KP-25-A                    2000 AC                                   
+       103 KP-2-B                     3000 AC                                   
+
+SQL> SELECT DISTINCT CAPACITY;
+SELECT DISTINCT CAPACITY
+                       *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> SELECT DISTINCT CAPACITY FROM LOCATION ;
+
+  CAPACITY                                                                      
+----------                                                                      
+      1000                                                                      
+      2000                                                                      
+      3000                                                                      
+
+SQL> SELECT BUILDING_NAME||''||ROOM_TYPE FROM LOCATION;
+
+BUILDING_NAME||''||ROOM_TYPE                                                    
+------------------------------                                                  
+KP-25AC                                                                         
+KP-25-AAC                                                                       
+KP-2-BAC                                                                        
+
+SQL> CREATE TABLE LOCATION_(ROOMID NUMBER(3),BUILDING_NAME VARCHAR(20),ROOM_NO NUMBER(3),CAPACITY NUMBER(2),ROOM_TYPE VARCHAR(10));
+
+Table created.
+
+SQL> INSERT INTO LOCATION_
+  2  VALUES (1, 'KP-2-B',101, 3000, 'AC');
+VALUES (1, 'KP-2-B',101, 3000, 'AC')
+                         *
+ERROR at line 2:
+ORA-01438: value larger than specified precision allowed for this column 
+
+
+SQL> DELETE FROM LOCATION_;
+
+0 rows deleted.
+
+SQL> CREATE TABLE LOCATION_(ROOMID NUMBER(3),BUILDING_NAME VARCHAR(20),ROOM_NO NUMBER(3),CAPACITY NUMBER(4),ROOM_TYPE VARCHAR(10));
+CREATE TABLE LOCATION_(ROOMID NUMBER(3),BUILDING_NAME VARCHAR(20),ROOM_NO NUMBER(3),CAPACITY NUMBER(4),ROOM_TYPE VARCHAR(10))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> ALTER TABLE LOCATION
+  2  MODIFY CAPACITY NUMBER(4);
+
+Table altered.
+
+SQL> ALTER TABLE LOCATION_
+  2  MODIFY CAPACITY NUMBER(4);
+
+Table altered.
+
+SQL> INSERT INTO LOCATION_
+  2  VALUES (1, 'KP-2-B', 3000,100, 'AC');
+VALUES (1, 'KP-2-B', 3000,100, 'AC')
+                     *
+ERROR at line 2:
+ORA-01438: value larger than specified precision allowed for this column 
+
+
+SQL> DESC LOCATION_
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROOMID                                             NUMBER(3)
+ BUILDING_NAME                                      VARCHAR2(20)
+ ROOM_NO                                            NUMBER(3)
+ CAPACITY                                           NUMBER(4)
+ ROOM_TYPE                                          VARCHAR2(10)
+
+SQL> INSERT INTO LOCATION_
+  2  VALUES (1, 'KP-2-B',101, 3000, 'AC');
+
+1 row created.
+
+SQL> INSERT INTO LOCATION_
+  2  VALUES (2, 'KP-2-B',101, 3000, 'AC');
+
+1 row created.
+
+SQL> INSERT INTO LOCATION_
+  2  VALUES (3, 'KP-25',102, 4000, 'AC');
+
+1 row created.
+
+SQL> SELECT * FROM LOCATION_;
+
+    ROOMID BUILDING_NAME           ROOM_NO   CAPACITY ROOM_TYPE                 
+---------- -------------------- ---------- ---------- ----------                
+         1 KP-2-B                      101       3000 AC                        
+         2 KP-2-B                      101       3000 AC                        
+         3 KP-25                       102       4000 AC                        
+
+SQL> SELECT DISTINCT CAPACITY;
+SELECT DISTINCT CAPACITY
+                       *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> SELECT DISTINCT CAPACITY FROM LOCATION_;
+
+  CAPACITY                                                                      
+----------                                                                      
+      4000                                                                      
+      3000                                                                      
+
+SQL> SELECT BUILDING_NAME||''||ROOM_TYPE FROM LOCATION;
+
+BUILDING_NAME||''||ROOM_TYPE                                                    
+------------------------------                                                  
+KP-25AC                                                                         
+KP-25-AAC                                                                       
+KP-2-BAC                                                                        
+
+SQL> SELECT ROOM_NO FROM LOCATION_ WHERE ROOM_TYPE = 'AC';
+
+   ROOM_NO                                                                      
+----------                                                                      
+       101                                                                      
+       101                                                                      
+       102                                                                      
+
+SQL> COMMIT
+  2  ;
+
+Commit complete.
+
+SQL> SPOOL OFF

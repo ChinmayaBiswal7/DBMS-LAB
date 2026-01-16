@@ -1,0 +1,123 @@
+SQL> SELECT * FROM STUDENT WHERE CITY = 'BHUBANESWAR';
+
+    ROLLNO NAME                       CGPA CITY                        AGE      
+---------- -------------------- ---------- -------------------- ----------      
+       101 RAM                           9 BHUBANESWAR                  19      
+       102 HARI                          9 BHUBANESWAR                          
+
+SQL> SELECT * FROM STUDENTS;
+SELECT * FROM STUDENTS
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from STUDENT;
+
+    ROLLNO NAME                       CGPA CITY                        AGE      
+---------- -------------------- ---------- -------------------- ----------      
+       101 RAM                           9 BHUBANESWAR                  19      
+       102 HARI                          9 BHUBANESWAR                          
+       103 UDAY                       8.97 JHARKHAND                    20      
+       104 VIKAS                       8.5 UP                           19      
+       105 SWETA                       9.2 RANCHI                       19      
+       106 YOGESH                      7.9 RAJASTHAN                    18      
+       210 SMRITI                     8.99 DELHI                        20      
+       211 SUDAM                       8.6 CUTTACK                      21      
+       212 VIKAS                      5.98 KOLKATA                      23      
+       165 MANISH                     9.15 NULL                         19      
+
+10 rows selected.
+
+SQL> SELECT DISTINCT CITY FROM STUDENT;
+
+CITY                                                                            
+--------------------                                                            
+JHARKHAND                                                                       
+UP                                                                              
+CUTTACK                                                                         
+BHUBANESWAR                                                                     
+DELHI                                                                           
+KOLKATA                                                                         
+NULL                                                                            
+RANCHI                                                                          
+RAJASTHAN                                                                       
+
+9 rows selected.
+
+SQL> SELECT NAME,AGE,AGE+3 FROM STUDENT;
+
+NAME                        AGE      AGE+3                                      
+-------------------- ---------- ----------                                      
+RAM                          19         22                                      
+HARI                                                                            
+UDAY                         20         23                                      
+VIKAS                        19         22                                      
+SWETA                        19         22                                      
+YOGESH                       18         21                                      
+SMRITI                       20         23                                      
+SUDAM                        21         24                                      
+VIKAS                        23         26                                      
+MANISH                       19         22                                      
+
+10 rows selected.
+
+SQL> SELECT NAME,AGE,AGE+3"PASSING AGE" FROM STUDENT;
+
+NAME                        AGE PASSING AGE                                     
+-------------------- ---------- -----------                                     
+RAM                          19          22                                     
+HARI                                                                            
+UDAY                         20          23                                     
+VIKAS                        19          22                                     
+SWETA                        19          22                                     
+YOGESH                       18          21                                     
+SMRITI                       20          23                                     
+SUDAM                        21          24                                     
+VIKAS                        23          26                                     
+MANISH                       19          22                                     
+
+10 rows selected.
+
+SQL> SELECT NAME||''||CITY FROM STUDENT;
+
+NAME||''||CITY                                                                  
+----------------------------------------                                        
+RAMBHUBANESWAR                                                                  
+HARIBHUBANESWAR                                                                 
+UDAYJHARKHAND                                                                   
+VIKASUP                                                                         
+SWETARANCHI                                                                     
+YOGESHRAJASTHAN                                                                 
+SMRITIDELHI                                                                     
+SUDAMCUTTACK                                                                    
+VIKASKOLKATA                                                                    
+MANISHNULL                                                                      
+
+10 rows selected.
+
+SQL> SELECT NAME||''||CITY"ADDRESS" FROM STUDENT;
+
+ADDRESS                                                                         
+----------------------------------------                                        
+RAMBHUBANESWAR                                                                  
+HARIBHUBANESWAR                                                                 
+UDAYJHARKHAND                                                                   
+VIKASUP                                                                         
+SWETARANCHI                                                                     
+YOGESHRAJASTHAN                                                                 
+SMRITIDELHI                                                                     
+SUDAMCUTTACK                                                                    
+VIKASKOLKATA                                                                    
+MANISHNULL                                                                      
+
+10 rows selected.
+
+SQL> SELECT * FROM STUDENT WHERE CITY = 'BHUBANESWAR';
+
+    ROLLNO NAME                       CGPA CITY                        AGE      
+---------- -------------------- ---------- -------------------- ----------      
+       101 RAM                           9 BHUBANESWAR                  19      
+       102 HARI                          9 BHUBANESWAR                          
+
+SQL> spool off

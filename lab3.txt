@@ -1,0 +1,203 @@
+SQL> SELECT *
+  2  FROM STUDENT_
+  3  ORDER BY CGPA DESC;
+
+    ROLLNO NAME                 CITY                        AGE       CGPA      
+---------- -------------------- -------------------- ---------- ----------      
+       105 Sweta                Ranchi                       18        9.2      
+       165 Manish               Kolkata                      19       9.15      
+       101 Ram                  Bhubaneswar                  19          9      
+       210 Smriti               Delhi                        21       8.99      
+       103 Uday                 Jharkhand                    19       8.97      
+       211 Sudam                Cuttack                      23        8.6      
+       104 Vikas                UP                           19        8.5      
+       106 Yogesh               Rajasthan                    20        7.9      
+       102 Hari                 Bhubaneswar                  20        6.7      
+       212 Vikas                Kolkata                      19       5.98      
+
+10 rows selected.
+
+SQL> SELECT *
+  2  FROM STUDENT_
+  3  WHERE NAME LIKE 'P%';
+
+no rows selected
+
+SQL> SELECT *
+  2  FROM STUDENT_
+  3  WHERE NAME NOT LIKE 'P%';
+
+    ROLLNO NAME                 CITY                        AGE       CGPA      
+---------- -------------------- -------------------- ---------- ----------      
+       101 Ram                  Bhubaneswar                  19          9      
+       102 Hari                 Bhubaneswar                  20        6.7      
+       103 Uday                 Jharkhand                    19       8.97      
+       104 Vikas                UP                           19        8.5      
+       105 Sweta                Ranchi                       18        9.2      
+       106 Yogesh               Rajasthan                    20        7.9      
+       210 Smriti               Delhi                        21       8.99      
+       211 Sudam                Cuttack                      23        8.6      
+       212 Vikas                Kolkata                      19       5.98      
+       165 Manish               Kolkata                      19       9.15      
+
+10 rows selected.
+
+SQL> SELECT ROLLNO, NAME
+  2  FROM STUDENT_
+  3  WHERE AGE BETWEEN 19 AND 21;
+
+    ROLLNO NAME                                                                 
+---------- --------------------                                                 
+       101 Ram                                                                  
+       102 Hari                                                                 
+       103 Uday                                                                 
+       104 Vikas                                                                
+       106 Yogesh                                                               
+       210 Smriti                                                               
+       212 Vikas                                                                
+       165 Manish                                                               
+
+8 rows selected.
+
+SQL> SELECT ROLLNO, NAME
+  2  FROM STUDENT_
+  3  WHERE CGPA >= 7.00 AND CGPA <= 9.99;
+
+    ROLLNO NAME                                                                 
+---------- --------------------                                                 
+       101 Ram                                                                  
+       103 Uday                                                                 
+       104 Vikas                                                                
+       105 Sweta                                                                
+       106 Yogesh                                                               
+       210 Smriti                                                               
+       211 Sudam                                                                
+       165 Manish                                                               
+
+8 rows selected.
+
+SQL> ALTER TABLE STUDENT_
+  2  ADD PHONE NUMBER(10);
+
+Table altered.
+
+SQL> DESC STUDENT_;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLLNO                                             NUMBER(3)
+ NAME                                               VARCHAR2(20)
+ CITY                                               VARCHAR2(20)
+ AGE                                                NUMBER(3)
+ CGPA                                               NUMBER(3,2)
+ PHONE                                              NUMBER(10)
+
+SQL> SELECT UPDATE STUDENT_ SET PHONE = 9692308808 WHERE ROLLNO = 104;
+SELECT UPDATE STUDENT_ SET PHONE = 9692308808 WHERE ROLLNO = 104
+       *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> UPDATE STUDENT_ SET PHONE = 9692308808 WHERE ROLLNO = 104;
+
+1 row updated.
+
+SQL> ALTER TABLE STUDENT_ RENAME COLUMN CITY TO ADDRESS;
+
+Table altered.
+
+SQL> SELECT * FROM STUDENT_;
+
+    ROLLNO NAME                 ADDRESS                     AGE       CGPA      
+---------- -------------------- -------------------- ---------- ----------      
+     PHONE                                                                      
+----------                                                                      
+       101 Ram                  Bhubaneswar                  19          9      
+                                                                                
+                                                                                
+       102 Hari                 Bhubaneswar                  20        6.7      
+                                                                                
+                                                                                
+       103 Uday                 Jharkhand                    19       8.97      
+                                                                                
+                                                                                
+
+    ROLLNO NAME                 ADDRESS                     AGE       CGPA      
+---------- -------------------- -------------------- ---------- ----------      
+     PHONE                                                                      
+----------                                                                      
+       104 Vikas                UP                           19        8.5      
+9692308808                                                                      
+                                                                                
+       105 Sweta                Ranchi                       18        9.2      
+                                                                                
+                                                                                
+       106 Yogesh               Rajasthan                    20        7.9      
+                                                                                
+                                                                                
+
+    ROLLNO NAME                 ADDRESS                     AGE       CGPA      
+---------- -------------------- -------------------- ---------- ----------      
+     PHONE                                                                      
+----------                                                                      
+       210 Smriti               Delhi                        21       8.99      
+                                                                                
+                                                                                
+       211 Sudam                Cuttack                      23        8.6      
+                                                                                
+                                                                                
+       212 Vikas                Kolkata                      19       5.98      
+                                                                                
+                                                                                
+
+    ROLLNO NAME                 ADDRESS                     AGE       CGPA      
+---------- -------------------- -------------------- ---------- ----------      
+     PHONE                                                                      
+----------                                                                      
+       165 Manish               Kolkata                      19       9.15      
+                                                                                
+                                                                                
+
+10 rows selected.
+
+SQL> ALTER TABLE STUDENT_ DROP COLUMN PHONE;
+
+Table altered.
+
+SQL> DESC STUDENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLLNO                                             NUMBER(3)
+ NAME                                               VARCHAR2(20)
+ CGPA                                               NUMBER(4,2)
+ CITY                                               VARCHAR2(20)
+ AGE                                                NUMBER(3)
+
+SQL> SELECT ROLLNO, NAME
+  2  
+SQL> SELECT ROLLNO, NAME FROM STUDENT_ WHERE AGE = BETWEEN 19 AND 20;
+SELECT ROLLNO, NAME FROM STUDENT_ WHERE AGE = BETWEEN 19 AND 20
+                                              *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> SELECT ROLLNO, NAME FROM STUDENT_ WHERE AGE BETWEEN 19 AND 20;
+
+    ROLLNO NAME                                                                 
+---------- --------------------                                                 
+       101 Ram                                                                  
+       102 Hari                                                                 
+       103 Uday                                                                 
+       104 Vikas                                                                
+       106 Yogesh                                                               
+       212 Vikas                                                                
+       165 Manish                                                               
+
+7 rows selected.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> spool off;
