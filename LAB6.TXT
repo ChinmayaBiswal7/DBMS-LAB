@@ -1,0 +1,307 @@
+SQL> SELECT CHR(70) FROM DUAL;
+
+C                                                                               
+-                                                                               
+F                                                                               
+
+SQL> SELECT CONCAT('RAM','KRISHNA'), 'RAM'||'KRISHNA' FROM
+  2  DUAL;
+
+CONCAT('RA 'RAM'||'KR                                                           
+---------- ----------                                                           
+RAMKRISHNA RAMKRISHNA                                                           
+
+SQL> SELECT LPAD('ORACLE',10,'*') FROM DUAL;
+
+LPAD('ORAC                                                                      
+----------                                                                      
+****ORACLE                                                                      
+
+SQL> SELECT RPAD('ORACLE',10,'*') FROM DUAL;
+
+RPAD('ORAC                                                                      
+----------                                                                      
+ORACLE****                                                                      
+
+SQL> SELECT INITCAP('HELLO') FROM DUAL;
+
+INITC                                                                           
+-----                                                                           
+Hello                                                                           
+
+SQL> SELECT INITCAP(ENAME) FROM EMP;
+
+INITCAP(EN                                                                      
+----------                                                                      
+Smith                                                                           
+Allen                                                                           
+Ward                                                                            
+Jones                                                                           
+Martin                                                                          
+Blake                                                                           
+Clark                                                                           
+Scott                                                                           
+King                                                                            
+Turner                                                                          
+Adams                                                                           
+
+INITCAP(EN                                                                      
+----------                                                                      
+James                                                                           
+Ford                                                                            
+Miller                                                                          
+
+14 rows selected.
+
+SQL> SELECT LOWER('HELLO') FROM DUAL;
+
+LOWER                                                                           
+-----                                                                           
+hello                                                                           
+
+SQL> SELECT UPPER('HeLLo') FROM DUAL;
+
+UPPER                                                                           
+-----                                                                           
+HELLO                                                                           
+
+SQL> SELECT LTRIM(E_NAME,'S') FROM EMP;
+SELECT LTRIM(E_NAME,'S') FROM EMP
+             *
+ERROR at line 1:
+ORA-00904: "E_NAME": invalid identifier 
+
+
+SQL> SELECT LTRIM(ENAME,'S') FROM EMP;
+
+LTRIM(ENAM                                                                      
+----------                                                                      
+MITH                                                                            
+ALLEN                                                                           
+WARD                                                                            
+JONES                                                                           
+MARTIN                                                                          
+BLAKE                                                                           
+CLARK                                                                           
+COTT                                                                            
+KING                                                                            
+TURNER                                                                          
+ADAMS                                                                           
+
+LTRIM(ENAM                                                                      
+----------                                                                      
+JAMES                                                                           
+FORD                                                                            
+MILLER                                                                          
+
+14 rows selected.
+
+SQL> SELECT RTRIM(ENAME,'I') FROM EMP;
+
+RTRIM(ENAM                                                                      
+----------                                                                      
+SMITH                                                                           
+ALLEN                                                                           
+WARD                                                                            
+JONES                                                                           
+MARTIN                                                                          
+BLAKE                                                                           
+CLARK                                                                           
+SCOTT                                                                           
+KING                                                                            
+TURNER                                                                          
+ADAMS                                                                           
+
+RTRIM(ENAM                                                                      
+----------                                                                      
+JAMES                                                                           
+FORD                                                                            
+MILLER                                                                          
+
+14 rows selected.
+
+SQL> SELECT REPLACE('ORACLE','RAC','V') FROM
+  2  DUAL;
+
+REPL                                                                            
+----                                                                            
+OVLE                                                                            
+
+SQL> SELECT SUBSTR('DATABASE',3,2) FROM DUAL;
+
+SU                                                                              
+--                                                                              
+TA                                                                              
+
+SQL> SELECT LENGTH('ORACLE') FROM DUAL;
+
+LENGTH('ORACLE')                                                                
+----------------                                                                
+               6                                                                
+
+SQL> SELECT E_NAME FROM EMP WHERE
+  2  SELECT E_NAME FROM EMP WHERE
+  3  
+SQL> SELECT ENAME FROM EMP WHERE
+  2  SOUNDEX(ENAME)=SOUNDEX('KEEING');
+
+ENAME                                                                           
+----------                                                                      
+KING                                                                            
+
+SQL> SELECT SUM(SAL) FROM EMP;
+
+  SUM(SAL)                                                                      
+----------                                                                      
+     29025                                                                      
+
+SQL> SELECT SUM(TO_NUMBER(SAL)) FROM EMP;
+
+SUM(TO_NUMBER(SAL))                                                             
+-------------------                                                             
+              29025                                                             
+
+SQL> SELECT TO_DATE('January 7, 1988','month dd, yyyy') FROM
+  2  DUAL;
+
+TO_DATE('                                                                       
+---------                                                                       
+07-JAN-88                                                                       
+
+SQL> SELECT TO_CHAR(17145,'$999,999') FROM DUAL;
+
+TO_CHAR(1                                                                       
+---------                                                                       
+  $17,145                                                                       
+
+SQL> SELECT TO_CHAR(HIREDATE,'MONTH DD, YYYY') FROM EMP
+  2  WHERE EMP_NO=7566;
+WHERE EMP_NO=7566
+      *
+ERROR at line 2:
+ORA-00904: "EMP_NO": invalid identifier 
+
+
+SQL> SELECT TO_CHAR(HIREDATE,'MONTH DD, YYYY') FROM EMP
+  2  WHERE EMPNO=7566;
+
+TO_CHAR(HIREDATE,'MONTHDD,YYYY')                                                
+---------------------------------------------                                   
+APRIL     02, 1981                                                              
+
+SQL> SELECT HIREDATE, TO_CHAR(HIREDATE,'DDTH-MON-YY') FROM
+  2  EMP WHERE DEPT_NO=10;
+EMP WHERE DEPT_NO=10
+          *
+ERROR at line 2:
+ORA-00904: "DEPT_NO": invalid identifier 
+
+
+SQL> SELECT HIREDATE, TO_CHAR(HIREDATE,'DDTH-MON-YY') FROM
+  2  EMP WHERE DEPTNO=10;
+
+HIREDATE  TO_CHAR(HIREDATE,'DD                                                  
+--------- --------------------                                                  
+09-JUN-81 09TH-JUN-81                                                           
+17-NOV-81 17TH-NOV-81                                                           
+23-JAN-82 23RD-JAN-82                                                           
+
+SQL> SELECT TO_CHAR(HIREDATE,'DDSP-MON-YY') FROM
+  2  EMP WHERE DEPTNO=10;
+
+TO_CHAR(HIREDATE,'DDSP-MON-Y                                                    
+----------------------------                                                    
+NINE-JUN-81                                                                     
+SEVENTEEN-NOV-81                                                                
+TWENTY-THREE-JAN-82                                                             
+
+SQL> SELECT TO_CHAR(HIREDATE,'DDSPTH-MON-YY') FROM
+  2  EMP WHERE DEPTNO=10;
+
+TO_CHAR(HIREDATE,'DDSPTH-MON-Y                                                  
+------------------------------                                                  
+NINTH-JUN-81                                                                    
+SEVENTEENTH-NOV-81                                                              
+TWENTY-THIRD-JAN-82                                                             
+
+SQL> SELECT E_NAME, NVL(COMMISSION, 0)
+  2  COMMISSION FROM EMP;
+SELECT E_NAME, NVL(COMMISSION, 0)
+                   *
+ERROR at line 1:
+ORA-00904: "COMMISSION": invalid identifier 
+
+
+SQL> SELECT ENAME, NVL(COMMISSION, 0)
+  2  COMMISSION FROM EMP;
+SELECT ENAME, NVL(COMMISSION, 0)
+                  *
+ERROR at line 1:
+ORA-00904: "COMMISSION": invalid identifier 
+
+
+SQL> SELECT ENAME, NVL(COMM, 0) AS COMMISSION
+  2  FROM EMP;
+
+ENAME      COMMISSION                                                           
+---------- ----------                                                           
+SMITH               0                                                           
+ALLEN             300                                                           
+WARD              500                                                           
+JONES               0                                                           
+MARTIN           1400                                                           
+BLAKE               0                                                           
+CLARK               0                                                           
+SCOTT               0                                                           
+KING                0                                                           
+TURNER              0                                                           
+ADAMS               0                                                           
+
+ENAME      COMMISSION                                                           
+---------- ----------                                                           
+JAMES               0                                                           
+FORD                0                                                           
+MILLER              0                                                           
+
+14 rows selected.
+
+SQL> SELECT E_NAME, NVL2(COMMISSION, 'YES',
+  2  'NO') FROM EMP;
+SELECT E_NAME, NVL2(COMMISSION, 'YES',
+                    *
+ERROR at line 1:
+ORA-00904: "COMMISSION": invalid identifier 
+
+
+SQL> SELECT ENAME, NVL2(COMM, 'YES', 'NO') AS COMM_STATUS
+  2  FROM EMP;
+
+ENAME      COM                                                                  
+---------- ---                                                                  
+SMITH      NO                                                                   
+ALLEN      YES                                                                  
+WARD       YES                                                                  
+JONES      NO                                                                   
+MARTIN     YES                                                                  
+BLAKE      NO                                                                   
+CLARK      NO                                                                   
+SCOTT      NO                                                                   
+KING       NO                                                                   
+TURNER     YES                                                                  
+ADAMS      NO                                                                   
+
+ENAME      COM                                                                  
+---------- ---                                                                  
+JAMES      NO                                                                   
+FORD       NO                                                                   
+MILLER     NO                                                                   
+
+14 rows selected.
+
+SQL> commit
+  2  
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF
