@@ -1,0 +1,859 @@
+SQL> SELECT ENAME FROM EMPLOYEE WHERE LENGTH(ENAME)=5;
+
+ENAME                                                                           
+----------                                                                      
+SMITH                                                                           
+ALLEN                                                                           
+JONES                                                                           
+BLAKE                                                                           
+CLARK                                                                           
+SCOTT                                                                           
+ADAMS                                                                           
+JAMES                                                                           
+
+8 rows selected.
+
+SQL> SELECT E.ENAME,S.GRADE FROM EMPLOYEE E,SALGRADE S WHERE E.SAL BETWEEN S.LOSAL AND S.HISAL AND E.DEPTNO IN(10,30) AND S.GRADE<>4 AND E.HIREDATE<'31-DEC-82';
+
+no rows selected
+
+SQL> UPDATE EMPLOYEE SET SAL=SAL*1.10 WHERE COMM IS NULL;
+
+9 rows updated.
+
+SQL> SELECT E.ENAME,E.JOB,D.DNAME,D.LOCATION FROM EMPLOYEE E,DEPARTMENT D WHERE E.DEPTNO=D.DEPTNO AND E.JOB='MANAGER';
+
+ENAME      JOB       DNAME          LOCATION                                    
+---------- --------- -------------- -------------                               
+CLARK      MANAGER   ACCOUNTING     NEW YORK                                    
+JONES      MANAGER   RESEARCH       DALLAS                                      
+BLAKE      MANAGER   SALES          CHICAGO                                     
+
+SQL> SELECT E.ENAME,E.SAL FROM EMPLOYEE E,SALGRADE S WHERE E.SAL BETWEEN S.LOSAL AND S.HISAL AND E.ENAME='FORD' AND E.SAL=S.HISAL;
+
+no rows selected
+
+SQL> SELECT ENAME FROM EMPLOYEE WHERE SAL=(SELECT (MAX(SAL)+MIN(SAL))/2 FROM EMPLOYEE);
+
+no rows selected
+
+SQL> SELECT DEPTNO,COUNT(*) FROM EMPLOYEE GROUP BY DEPTNO HAVING COUNT(*)>3;
+
+    DEPTNO   COUNT(*)                                                           
+---------- ----------                                                           
+        30          6                                                           
+        20          5                                                           
+
+SQL> SELECT DNAME FROM DEPARTMENT D WHERE 3<=(SELECT COUNT(*) FROM EMPLOYEE E WHERE E.DEPTNO=D.DEPTNO);
+
+DNAME                                                                           
+--------------                                                                  
+RESEARCH                                                                        
+SALES                                                                           
+
+SQL> SELECT ENAME FROM EMPLOYEE WHERE JOB='MANAGER' AND SAL>(SELECT AVG(SAL) FROM EMPLOYEE);
+
+ENAME                                                                           
+----------                                                                      
+JONES                                                                           
+BLAKE                                                                           
+
+SQL> SELECT ENAME FROM EMPLOYEE M WHERE JOB='MANAGER' AND SAL>(SELECT AVG(SAL) FROM EMPLOYEE WHERE MGR=M.EID);
+
+ENAME                                                                           
+----------                                                                      
+BLAKE                                                                           
+
+SQL> SELECT ENAME,SAL,COMM,(SAL+NVL(COMM,0)) NETPAY FROM EMPLOYEE WHERE (SAL+NVL(COMM,0))>=ANY(SELECT SAL FROM EMPLOYEE);
+
+ENAME             SAL       COMM     NETPAY                                     
+---------- ---------- ---------- ----------                                     
+SMITH            7700                  7700                                     
+KING             3850                  3850                                     
+SCOTT            3300                  3300                                     
+FORD             3300                  3300                                     
+JONES          3272.5                3272.5                                     
+BLAKE            3135                  3135                                     
+CLARK            2695                  2695                                     
+MARTIN           1250       1400       2650                                     
+ALLEN            1600        300       1900                                     
+WARD             1250        500       1750                                     
+TURNER           1500          0       1500                                     
+
+ENAME             SAL       COMM     NETPAY                                     
+---------- ---------- ---------- ----------                                     
+ADAMS            1210                  1210                                     
+JAMES            1045                  1045                                     
+
+13 rows selected.
+
+SQL> SELECT ENAME,(SELECT SUM(SAL) FROM EMPLOYEE) TOTAL_SAL FROM EMPLOYEE;
+
+ENAME       TOTAL_SAL                                                           
+---------- ----------                                                           
+SMITH         35107.5                                                           
+ALLEN         35107.5                                                           
+WARD          35107.5                                                           
+JONES         35107.5                                                           
+MARTIN        35107.5                                                           
+BLAKE         35107.5                                                           
+CLARK         35107.5                                                           
+SCOTT         35107.5                                                           
+KING          35107.5                                                           
+TURNER        35107.5                                                           
+ADAMS         35107.5                                                           
+
+ENAME       TOTAL_SAL                                                           
+---------- ----------                                                           
+JAMES         35107.5                                                           
+FORD          35107.5                                                           
+
+13 rows selected.
+
+SQL> SELECT * FROM EMPLOYEE ORDER BY SAL FETCH FIRST 5 ROWS ONLY;
+SELECT * FROM EMPLOYEE ORDER BY SAL FETCH FIRST 5 ROWS ONLY
+                                    *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT * FROM EMPLOYEE ORDER BY SAL FETCH FIRST 5 ROWS ONLY;
+SELECT * FROM EMPLOYEE ORDER BY SAL FETCH FIRST 5 ROWS ONLY
+                                    *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT * FROM EMPLOYEE ORDER BY SAL FETCH FIRST 5 ROWS ONLY;
+SELECT * FROM EMPLOYEE ORDER BY SAL FETCH FIRST 5 ROWS ONLY
+                                    *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT * FROM EMPLOYEE WHERE ROWNUM <= 5 ORDER BY SAL;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300      
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81     3272.5                 
+        20                                                                      
+                                                                                
+      7369 SMITH      CLERK           7902 17-DEC-80       7700                 
+        20                                                                      
+                                                                                
+
+SQL> SELECT COUNT(*) FROM EMPLOYEE E WHERE SAL>(SELECT SAL FROM EMPLOYEE WHERE E.MGR=EID);
+
+  COUNT(*)                                                                      
+----------                                                                      
+         3                                                                      
+
+SQL> SELECT DNAME FROM DEPARTMENT WHERE DEPTNO NOT IN(SELECT DEPTNO FROM EMPLOYEE);
+
+DNAME                                                                           
+--------------                                                                  
+IT                                                                              
+OPERATIONS                                                                      
+
+SQL> SELECT * FROM EMPLOYEE WHERE MOD(SAL,2)=1;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+      7782 CLARK      MANAGER         7839 09-JUN-81       2695                 
+        10                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+
+SQL> SELECT * FROM EMPLOYEE WHERE SAL>=100;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7369 SMITH      CLERK           7902 17-DEC-80       7700                 
+        20                                                                      
+                                                                                
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300      
+        30                                                                      
+                                                                                
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81     3272.5                 
+        20                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7782 CLARK      MANAGER         7839 09-JUN-81       2695                 
+        10                                                                      
+                                                                                
+      7788 SCOTT      ANALYST         7566 19-APR-87       3300                 
+        20                                                                      
+                                                                                
+      7839 KING       PRESIDENT            17-NOV-81       3850                 
+        10                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+      7876 ADAMS      CLERK           7788 23-MAY-87       1210                 
+        20                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7902 FORD       ANALYST         7566 03-DEC-81       3300                 
+        20                                                                      
+                                                                                
+
+13 rows selected.
+
+SQL> SELECT * FROM EMPLOYEE WHERE TO_CHAR(HIREDATE,'MON')='DEC';
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7369 SMITH      CLERK           7902 17-DEC-80       7700                 
+        20                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+      7902 FORD       ANALYST         7566 03-DEC-81       3300                 
+        20                                                                      
+                                                                                
+
+SQL> SELECT * FROM EMPLOYEE WHERE ENAME LIKE '%A%';
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300      
+        30                                                                      
+                                                                                
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+      7782 CLARK      MANAGER         7839 09-JUN-81       2695                 
+        10                                                                      
+                                                                                
+      7876 ADAMS      CLERK           7788 23-MAY-87       1210                 
+        20                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+
+7 rows selected.
+
+SQL> SELECT * FROM EMPLOYEE WHERE DEPTNO IN (SELECT DEPTNO FROM EMPLOYEE);
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7902 FORD       ANALYST         7566 03-DEC-81       3300                 
+        20                                                                      
+                                                                                
+      7876 ADAMS      CLERK           7788 23-MAY-87       1210                 
+        20                                                                      
+                                                                                
+      7788 SCOTT      ANALYST         7566 19-APR-87       3300                 
+        20                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81     3272.5                 
+        20                                                                      
+                                                                                
+      7369 SMITH      CLERK           7902 17-DEC-80       7700                 
+        20                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300      
+        30                                                                      
+                                                                                
+      7839 KING       PRESIDENT            17-NOV-81       3850                 
+        10                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7782 CLARK      MANAGER         7839 09-JUN-81       2695                 
+        10                                                                      
+                                                                                
+
+13 rows selected.
+
+SQL> SELECT * FROM EMPLOYEE WHERE SUBSTR(TO_CHAR(HIREDATE),1,2)=SUBSTR(TO_CHAR(SAL),-2);
+
+no rows selected
+
+SQL> SELECT * FROM EMPLOYEE WHERE SAL*0.10 = TO_NUMBER(TO_CHAR(HIREDATE,'YY'));
+
+no rows selected
+
+SQL> SELECT E.ENAME FROM EMPLOYEE E,DEPARTMENT D WHERE E.DEPTNO=D.DEPTNO AND D.DNAME IN('SALES','RESEARCH');
+
+ENAME                                                                           
+----------                                                                      
+SMITH                                                                           
+ALLEN                                                                           
+WARD                                                                            
+JONES                                                                           
+MARTIN                                                                          
+BLAKE                                                                           
+SCOTT                                                                           
+TURNER                                                                          
+ADAMS                                                                           
+JAMES                                                                           
+FORD                                                                            
+
+11 rows selected.
+
+SQL> SELECT S.GRADE FROM EMPLOYEE E,SALGRADE S WHERE E.SAL BETWEEN S.LOSAL AND S.HISAL AND E.ENAME='JONES';
+
+     GRADE                                                                      
+----------                                                                      
+         5                                                                      
+
+SQL> SELECT * FROM EMPLOYEE WHERE TO_NUMBER(TO_CHAR(HIREDATE,'DD'))<15;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81     3272.5                 
+        20                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+      7782 CLARK      MANAGER         7839 09-JUN-81       2695                 
+        10                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+      7902 FORD       ANALYST         7566 03-DEC-81       3300                 
+        20                                                                      
+                                                                                
+
+6 rows selected.
+
+SQL> SELECT * FROM EMPLOYEE WHERE TO_NUMBER(TO_CHAR(HIREDATE,'DD'))<15;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81     3272.5                 
+        20                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+      7782 CLARK      MANAGER         7839 09-JUN-81       2695                 
+        10                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+      7902 FORD       ANALYST         7566 03-DEC-81       3300                 
+        20                                                                      
+                                                                                
+
+6 rows selected.
+
+SQL> DELETE FROM EMPLOYEE WHERE DEPTNO IN (SELECT DEPTNO FROM EMPLOYEE GROUP BY DEPTNO HAVING COUNT(*)<3);
+
+2 rows deleted.
+
+SQL> SELECT DNAME FROM DEPARTMENT WHERE DEPTNO NOT IN (SELECT DEPTNO FROM EMPLOYEE);
+
+DNAME                                                                           
+--------------                                                                  
+IT                                                                              
+OPERATIONS                                                                      
+ACCOUNTING                                                                      
+
+SQL> SELECT * FROM EMPLOYEE WHERE JOB='MANAGER';
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81     3272.5                 
+        20                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+
+SQL> SELECT * FROM EMPLOYEE WHERE SAL IN (SELECT SAL FROM EMPLOYEE) AND SAL<>(SELECT MIN(SAL) FROM EMPLOYEE);
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7369 SMITH      CLERK           7902 17-DEC-80       7700                 
+        20                                                                      
+                                                                                
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300      
+        30                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+      7566 JONES      MANAGER         7839 02-APR-81     3272.5                 
+        20                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7902 FORD       ANALYST         7566 03-DEC-81       3300                 
+        20                                                                      
+                                                                                
+      7788 SCOTT      ANALYST         7566 19-APR-87       3300                 
+        20                                                                      
+                                                                                
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7876 ADAMS      CLERK           7788 23-MAY-87       1210                 
+        20                                                                      
+                                                                                
+
+10 rows selected.
+
+SQL> SELECT * FROM EMPLOYEE WHERE MGR=(SELECT EID FROM EMPLOYEE WHERE ENAME='BLAKE');
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300      
+        30                                                                      
+                                                                                
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30                                                                      
+                                                                                
+
+SQL> SELECT ENAME,SAL FROM EMPLOYEE WHERE SAL>(SELECT MAX(AVG(SAL)) FROM EMPLOYEE GROUP BY DEPTNO);
+
+ENAME             SAL                                                           
+---------- ----------                                                           
+SMITH            7700                                                           
+
+SQL> SELECT * FROM (SELECT E.*,ROWNUM R FROM EMPLOYEE E) WHERE R=10;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO          R                                                           
+---------- ----------                                                           
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30         10                                                           
+                                                                                
+
+SQL> SELECT SUBSTR(UPPER(ENAME),1,LENGTH(ENAME)/2)||SUBSTR(LOWER(ENAME),(LENGTH(ENAME)/2)+1) FROM EMPLOYEE;
+
+SUBSTR(UPPER(ENAME),1,LENGTH(ENAME)/2)||SUBSTR(LOWER(ENAME),(LENGTH(ENAME)/2)+1)
+--------------------------------------------------------------------------------
+SMith                                                                           
+ALlen                                                                           
+WArd                                                                            
+JOnes                                                                           
+MARtin                                                                          
+BLake                                                                           
+SCott                                                                           
+TURner                                                                          
+ADams                                                                           
+JAmes                                                                           
+FOrd                                                                            
+
+11 rows selected.
+
+SQL> SELECT * FROM (SELECT E.*,ROWNUM R FROM EMPLOYEE E) WHERE R=10;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO          R                                                           
+---------- ----------                                                           
+      7900 JAMES      CLERK           7698 03-DEC-81       1045                 
+        30         10                                                           
+                                                                                
+
+SQL> CREATE TABLE EMP_COPY AS SELECT * FROM EMPLOYEE;
+
+Table created.
+
+SQL> DELETE FROM EMPLOYEE WHERE EID IN (SELECT EID FROM (SELECT EID,ROWNUM R FROM EMPLOYEE) WHERE R=10);
+
+1 row deleted.
+
+SQL> SELECT ENAME FROM EMPLOYEE GROUP BY ENAME HAVING COUNT(*)>1;
+
+no rows selected
+
+SQL> SELECT ENAME,REVERSE(ENAME) FROM EMPLOYEE;
+
+ENAME      REVERSE(EN                                                           
+---------- ----------                                                           
+SMITH      HTIMS                                                                
+ALLEN      NELLA                                                                
+WARD       DRAW                                                                 
+JONES      SENOJ                                                                
+MARTIN     NITRAM                                                               
+BLAKE      EKALB                                                                
+SCOTT      TTOCS                                                                
+TURNER     RENRUT                                                               
+ADAMS      SMADA                                                                
+FORD       DROF                                                                 
+
+10 rows selected.
+
+SQL> SELECT ENAME,REGEXP_REPLACE(ENAME,'(.)(.*)','\2\1') FROM EMPLOYEE;
+
+ENAME                                                                           
+----------                                                                      
+REGEXP_REPLACE(ENAME,'(.)(.*)','\2\1')                                          
+--------------------------------------------------------------------------------
+SMITH                                                                           
+MITHS                                                                           
+                                                                                
+ALLEN                                                                           
+LLENA                                                                           
+                                                                                
+WARD                                                                            
+ARDW                                                                            
+                                                                                
+
+ENAME                                                                           
+----------                                                                      
+REGEXP_REPLACE(ENAME,'(.)(.*)','\2\1')                                          
+--------------------------------------------------------------------------------
+JONES                                                                           
+ONESJ                                                                           
+                                                                                
+MARTIN                                                                          
+ARTINM                                                                          
+                                                                                
+BLAKE                                                                           
+LAKEB                                                                           
+                                                                                
+
+ENAME                                                                           
+----------                                                                      
+REGEXP_REPLACE(ENAME,'(.)(.*)','\2\1')                                          
+--------------------------------------------------------------------------------
+SCOTT                                                                           
+COTTS                                                                           
+                                                                                
+TURNER                                                                          
+URNERT                                                                          
+                                                                                
+ADAMS                                                                           
+DAMSA                                                                           
+                                                                                
+
+ENAME                                                                           
+----------                                                                      
+REGEXP_REPLACE(ENAME,'(.)(.*)','\2\1')                                          
+--------------------------------------------------------------------------------
+FORD                                                                            
+ORDF                                                                            
+                                                                                
+
+10 rows selected.
+
+SQL> SELECT E.* FROM EMPLOYEE E,SALGRADE S WHERE E.SAL BETWEEN S.LOSAL AND S.HISAL AND EXTRACT(MONTH FROM E.HIREDATE)=S.GRADE;
+
+       EID ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       3135                 
+        30                                                                      
+                                                                                
+
+SQL> SELECT SUBSTR(ENAME,1,1)||' '||ENAME FROM EMPLOYEE;
+
+SUBSTR(ENAME,1,                                                                 
+---------------                                                                 
+S SMITH                                                                         
+A ALLEN                                                                         
+W WARD                                                                          
+J JONES                                                                         
+M MARTIN                                                                        
+B BLAKE                                                                         
+S SCOTT                                                                         
+T TURNER                                                                        
+A ADAMS                                                                         
+F FORD                                                                          
+
+10 rows selected.
+
+SQL> SELECT ENAME,SAL,SAL*0.20 PF FROM EMPLOYEE;
+
+ENAME             SAL         PF                                                
+---------- ---------- ----------                                                
+SMITH            7700       1540                                                
+ALLEN            1600        320                                                
+WARD             1250        250                                                
+JONES          3272.5      654.5                                                
+MARTIN           1250        250                                                
+BLAKE            3135        627                                                
+SCOTT            3300        660                                                
+TURNER           1500        300                                                
+ADAMS            1210        242                                                
+FORD             3300        660                                                
+
+10 rows selected.
+
+SQL> UPDATE EMPLOYEE SET COMM=SAL*0.10 WHERE COMM IS NULL;
+
+6 rows updated.
+
+SQL> UPDATE EMPLOYEE SET COMM=COMM+(SAL*0.10) WHERE COMM IS NOT NULL;
+
+10 rows updated.
+
+SQL> SELECT E.ENAME,D.DNAME FROM EMPLOYEE E,DEPARTMENT D WHERE E.DEPTNO=D.DEPTNO;
+
+ENAME      DNAME                                                                
+---------- --------------                                                       
+SMITH      RESEARCH                                                             
+ALLEN      SALES                                                                
+WARD       SALES                                                                
+JONES      RESEARCH                                                             
+MARTIN     SALES                                                                
+BLAKE      SALES                                                                
+SCOTT      RESEARCH                                                             
+TURNER     SALES                                                                
+ADAMS      RESEARCH                                                             
+FORD       RESEARCH                                                             
+
+10 rows selected.
+
+SQL> SELECT E.EID,E.ENAME,D.LOCATION FROM EMPLOYEE E,DEPARTMENT D WHERE E.DEPTNO=D.DEPTNO;
+
+       EID ENAME      LOCATION                                                  
+---------- ---------- -------------                                             
+      7369 SMITH      DALLAS                                                    
+      7499 ALLEN      CHICAGO                                                   
+      7521 WARD       CHICAGO                                                   
+      7566 JONES      DALLAS                                                    
+      7654 MARTIN     CHICAGO                                                   
+      7698 BLAKE      CHICAGO                                                   
+      7788 SCOTT      DALLAS                                                    
+      7844 TURNER     CHICAGO                                                   
+      7876 ADAMS      DALLAS                                                    
+      7902 FORD       DALLAS                                                    
+
+10 rows selected.
+
+SQL> SELECT E.ENAME,D.DNAME FROM EMPLOYEE E RIGHT JOIN DEPARTMENT D ON E.DEPTNO=D.DEPTNO;
+
+ENAME      DNAME                                                                
+---------- --------------                                                       
+SMITH      RESEARCH                                                             
+ALLEN      SALES                                                                
+WARD       SALES                                                                
+JONES      RESEARCH                                                             
+MARTIN     SALES                                                                
+BLAKE      SALES                                                                
+SCOTT      RESEARCH                                                             
+TURNER     SALES                                                                
+ADAMS      RESEARCH                                                             
+FORD       RESEARCH                                                             
+           IT                                                                   
+
+ENAME      DNAME                                                                
+---------- --------------                                                       
+           OPERATIONS                                                           
+           ACCOUNTING                                                           
+
+13 rows selected.
+
+SQL> SELECT E.ENAME EMPLOYEE,M.ENAME MANAGER FROM EMPLOYEE E,EMPLOYEE M WHERE E.MGR=M.EID;
+
+EMPLOYEE   MANAGER                                                              
+---------- ----------                                                           
+FORD       JONES                                                                
+SCOTT      JONES                                                                
+TURNER     BLAKE                                                                
+MARTIN     BLAKE                                                                
+WARD       BLAKE                                                                
+ALLEN      BLAKE                                                                
+ADAMS      SCOTT                                                                
+SMITH      FORD                                                                 
+
+8 rows selected.
+
+SQL> SELECT D.DNAME,COUNT(E.EID) FROM DEPARTMENT D,EMPLOYEE E WHERE D.DEPTNO=E.DEPTNO GROUP BY D.DNAME;
+
+DNAME          COUNT(E.EID)                                                     
+-------------- ------------                                                     
+RESEARCH                  5                                                     
+SALES                     5                                                     
+
+SQL> SELECT D.DNAME,SUM(E.SAL) FROM DEPARTMENT D,EMPLOYEE E WHERE D.DEPTNO=E.DEPTNO GROUP BY D.DNAME;SELECT D.DNAME,SUM(E.SAL) FROM DEPARTMENT D,EMPLOYEE E WHERE D.DEPTNO=E.DEPTNO GROUP BY D.DNAME;
+SELECT D.DNAME,SUM(E.SAL) FROM DEPARTMENT D,EMPLOYEE E WHERE D.DEPTNO=E.DEPTNO GROUP BY D.DNAME;SELECT D.DNAME,SUM(E.SAL) FROM DEPARTMENT D,EMPLOYEE E WHERE D.DEPTNO=E.DEPTNO GROUP BY D.DNAME
+                                                                                               *
+ERROR at line 1:
+ORA-00911: invalid character 
+
+
+SQL> SELECT D.DNAME,SUM(E.SAL) FROM DEPARTMENT D,EMPLOYEE E WHERE D.DEPTNO=E.DEPTNO GROUP BY D.DNAME;
+
+DNAME          SUM(E.SAL)                                                       
+-------------- ----------                                                       
+RESEARCH          18782.5                                                       
+SALES                8735                                                       
+
+SQL> SPOOL OFF
